@@ -1,3 +1,35 @@
+import { StaticImageData } from "next/image";
+
+interface lexes {
+  image: StaticImageData;
+  h1: string;
+  h2: string;
+  about: string;
+}
+import {
+  lex1,
+  lex2,
+  lex3,
+  supes,
+  cyborg,
+  aquaman,
+  flash,
+  greenlantern,
+  martian,
+  shazam,
+  wonderwoman,
+  batman,
+} from "./assets";
+
+import {
+  animationFunc,
+  Buttons,
+  CommandObject,
+  gallery,
+  gallery_two,
+  NavLinks,
+} from "@/app/Components/Types/gsap";
+
 export const buttonArray: Buttons[] = ["Play", "Pause", "Reverse", "Restart"];
 
 export const commandObj: CommandObject = {
@@ -28,6 +60,119 @@ export const commands = (command: string, anime: animationFunc) => {
       anime.restart();
   }
 };
+
+export const galleryData: gallery[] = [
+  {
+    h1: "Kotelo",
+    paragraph:
+      "Kotelo is an armchair made with love. Wood sourced from the deepest parts of the Congo Forest from mahoganies matured over centuries. This is not just an armchair; it is a legacy of opulence.",
+  },
+  {
+    h1: "Sundi Table",
+    paragraph:
+      "The Sundi Table is crafted from hand-selected African teak, shaped by artisans who preserve traditional woodworking methods. Its presence transforms any space into a statement of refined strength.",
+  },
+  {
+    h1: "Makena Lamp",
+    paragraph:
+      "The Makena Lamp blends minimalist design with raw natural beauty. Its base is carved from volcanic stone, paired with a soft linen shade that radiates warm, calming ambience.",
+  },
+  {
+    h1: "Duma Cabinet",
+    paragraph:
+      "Built from mature rosewood and finished with a natural oil sheen, the Duma Cabinet stands as a symbol of luxury and endurance. Its clean lines and deep tones elevate any interior aesthetic.",
+  },
+];
+
+export const links_array: NavLinks[] = [
+  { href: "/parallax/locomotive", title: "Circle Reveal", class: "links_div" },
+  { href: "/scrollPosition", title: "Scroll To", class: "links_div" },
+  { href: "/toggleAnimations", title: "Toggle Animations", class: "links_div" },
+  { href: "/svgAnimations", title: "SVG Animations", class: "links_div" },
+];
+
+export const superheroes: gallery_two[] = [
+  {
+    h1: "Superman",
+    image: supes,
+    gradient:
+      "linear-gradient(90deg, rgba(180,30,30,1) 0%, rgba(235,200,60,1) 50%, rgba(40,60,140,1) 100%)",
+    paragraph:
+      "Superman is the living symbol of hope, a hero born from the dying world of Krypton and raised under the warmth of Earth's yellow sun.\n\nGifted with extraordinary abilities—strength beyond comprehension, the power of flight, heat vision, super speed, and a heart that beats for justice—he stands as humanity's ultimate protector.\n\nYet what makes Superman exceptional isn't just his power, but his unwavering morality and compassion for every living being.\n\nThrough every battle, every rescue, and every sacrifice, he strives to inspire the world to be better, reminding us that true strength lies not in force, but in kindness.\n\nHe is the ideal that heroes look up to and the last light in the darkest moments, a guardian who carries the weight of two worlds while remaining profoundly human in spirit.",
+  },
+
+  {
+    h1: "Batman",
+    image: batman,
+    gradient:
+      "linear-gradient(90deg, rgba(20,20,20,1) 0%, rgba(45,45,45,1) 40%, rgba(80,65,25,1) 100%)",
+    paragraph:
+      "Batman is the shadow that criminals fear, a relentless detective forged in tragedy and sharpened by discipline.\n\nAfter witnessing the death of his parents, Bruce Wayne dedicated his life to mastering every art, science, and combat discipline available, transforming himself into the world's greatest detective.\n\nUnlike many heroes, Batman possesses no superhuman powers—only unmatched intellect, extraordinary physical conditioning, and an unwavering vow to protect Gotham City at all costs.\n\nHis mind is his strongest weapon, capable of outsmarting gods and villains alike, while his presence alone can bend the will of the darkest criminals.\n\nDriven by purpose, fueled by justice, and wrapped in myth, Batman stands not as a symbol of fear alone, but as a reminder that even without powers, a single person can change the world.",
+  },
+
+  {
+    h1: "Wonder Woman",
+    image: wonderwoman,
+    gradient:
+      "linear-gradient(90deg, rgba(150,30,30,1) 0%, rgba(210,160,80,1) 50%, rgba(80,20,20,1) 100%)",
+    paragraph:
+      "Wonder Woman embodies grace, strength, and truth.\n\nForged by the gods and raised on the hidden island of Themyscira, she trained among the fiercest warriors to become an Amazon champion.\n\nWith her divine heritage, she possesses incredible strength, speed, and resilience, along with her iconic Lasso of Truth, indestructible bracelets, and a heart guided by compassion.\n\nYet Diana's greatest power is her unwavering belief in humanity's potential for peace.\n\nShe ventures into the world not just to fight evil but to bridge divides, heal wounds, and stand as a beacon of equality and justice.\n\nWonder Woman is both warrior and diplomat, fierce and compassionate, a hero who inspires all who encounter her.",
+  },
+
+  {
+    h1: "Aquaman",
+    image: aquaman,
+    gradient:
+      "linear-gradient(90deg, rgba(200,110,20,1) 0%, rgba(20,90,70,1) 50%, rgba(10,40,40,1) 100%)",
+    paragraph:
+      "Aquaman is the noble king of Atlantis, a bridge between the surface world and the vast oceans beneath.\n\nBorn to a human father and Atlantean queen, Arthur Curry carries the weight of two realms, protecting the seas from threats both mystical and political.\n\nHe commands the creatures of the deep, possesses immense strength, and rules the ocean's mightiest currents with a trident that channels ancient power.\n\nDespite often being underestimated, Aquaman remains one of the most formidable heroes of the Justice League, bound by honor, loyalty, and the responsibility of safeguarding a kingdom billions call home.",
+  },
+
+  {
+    h1: "Cyborg",
+    image: cyborg,
+    gradient:
+      "linear-gradient(90deg, rgba(90,90,100,1) 0%, rgba(40,40,45,1) 45%, rgba(10,10,10,1) 100%)",
+    paragraph:
+      "Cyborg is a fusion of human resilience and advanced technology, a hero rebuilt from tragedy into a living supercomputer.\n\nVictor Stone's body houses alien tech capable of interfacing with any system on Earth, granting him unmatched intelligence, adaptability, and firepower.\n\nThough he struggles with the duality of man and machine, Cyborg's humanity shines through his courage, loyalty, and determination to define his own identity.\n\nWhether commanding digital realms or standing on the battlefield, he is a technological titan with a heart that remains fully human.",
+  },
+
+  {
+    h1: "Flash",
+    image: flash,
+    gradient:
+      "radial-gradient(circle, rgba(255,50,40,1) 0%, rgba(160,20,15,1) 50%, rgba(20,0,0,1) 100%)",
+    paragraph:
+      "The Flash is the fastest man alive, a hero who taps into the Speed Force to bend time and outrun the impossible.\n\nBarry Allen's super speed allows him to phase through objects, heal rapidly, generate lightning, and even shift through alternate timelines.\n\nBeneath his incredible power lies a kind-hearted scientist driven by empathy and justice.\n\nThe Flash doesn't just run—he moves with purpose, racing toward hope and rewriting destiny in the blink of an eye.",
+  },
+
+  {
+    h1: "Green Lantern",
+    image: greenlantern,
+    gradient:
+      "linear-gradient(90deg, rgba(30,70,30,1) 0%, rgba(20,110,40,1) 40%, rgba(0,0,0,1) 100%)",
+    paragraph:
+      "Green Lantern wields the most powerful weapon in the universe: a ring fueled by willpower.\n\nWith it, he can manifest constructs limited only by imagination, forming weapons, shields, vehicles, or entire worlds of glowing emerald light.\n\nAs a protector of Sector 2814 and a member of the intergalactic Green Lantern Corps, he stands guard over Earth and countless distant civilizations.\n\nBrave, bold, and unyielding, Green Lantern's true strength lies in the courage to face fear itself.",
+  },
+
+  {
+    h1: "Martian Manhunter",
+    image: martian,
+    gradient:
+      "linear-gradient(90deg, rgba(90,40,40,1) 0%, rgba(140,120,90,1) 45%, rgba(30,20,20,1) 100%)",
+    paragraph:
+      "Martian Manhunter is a being of immense power—shapeshifter, telepath, and the last survivor of Mars.\n\nJ'onn J'onzz carries the sorrow of a lost civilization but channels his grief into compassion for all life.\n\nHis psychic abilities rival the universe's greatest minds, and his strength and durability place him among the League's most powerful members.\n\nQuiet, thoughtful, and deeply empathetic, he is the emotional anchor of the Justice League.",
+  },
+
+  {
+    h1: "Shazam",
+    image: shazam,
+    gradient:
+      "linear-gradient(90deg, rgba(200,30,30,1) 0%, rgba(240,200,80,1) 45%, rgba(40,0,0,1) 100%)",
+    paragraph:
+      "Shazam is the champion of magic, a hero who transforms from a child into a demigod with a single word.\n\nGranted the powers of ancient gods—strength, speed, lightning, wisdom, and more—he fights with heart, humor, and youthful optimism.\n\nThough Billy Batson may be young, Shazam's courage and pure intentions make him one of the most powerful magical beings in existence.",
+  },
+];
 
 export const gsapEases = {
   // Power eases
@@ -120,6 +265,43 @@ export const gsapEases = {
 } as const;
 
 export type GsapEase = (typeof gsapEases)[keyof typeof gsapEases];
+export const lorems: string = `
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque aliquid corporis nostrum
+            obcaecati possimus illum quas, assumenda earum amet! Quis blanditiis veritatis odio
+            placeat amet recusandae porro voluptates sapiente? Molestiae rem, eligendi cumque
+            inventore accusamus ullam sed. Mollitia ipsum facere dolores possimus voluptates
+            veritatis aut quam, quidem quia. Impedit autem debitis fugiat animi aliquam eveniet quam
+            tempore ex rerum aut. Sit non reprehenderit ullam id inventore nostrum accusantium
+            repudiandae a laborum vero omnis voluptate delectus quae, hic nulla. Laborum nemo
+            deserunt ipsam, beatae accusantium provident maxime magnam autem eius magni a qui velit
+            iusto expedita facere? Minus tempora adipisci eligendi?
+`;
+export const lexes: lexes[] = [
+  {
+    image: lex1,
+    h1: "Lexus One",
+    h2: "Power, Drift worthy",
+    about: lorems,
+  },
+  {
+    image: lex2,
+    h1: "Lexus Two",
+    h2: "Agility, Corner Maestro",
+    about: lorems,
+  },
+  {
+    image: lex3,
+    h1: "Lexus Three",
+    h2: "Guile, Power, Gusto",
+    about: lorems,
+  },
+  {
+    image: lex1,
+    h1: "Lexus Four",
+    h2: "Combinator",
+    about: lorems,
+  },
+];
 
 export const threeDQuoteDocs: string = `
 # Deep Dive: 3D Quote Animation Explained
@@ -153,7 +335,8 @@ For 3D to work, you need these CSS properties:
 
 \`\`\`typescript
 gsap.set(quote, {
-  perspective: 600,              // How "far" the viewer is from the screen
+  transformPerspective: 600,     // Viewer distance
+  perspective: 300,              // How "far" objects appear
   transformStyle: "preserve-3d", // Enable 3D for children
   autoAlpha: 1                   // Make visible (opacity + visibility)
 });
@@ -161,21 +344,21 @@ gsap.set(quote, {
 
 **What each does:**
 
-1. **\`perspective: 600\`**
-   - Imagine you're 600px away from the screen
-   - Objects closer to you (positive Z) look **bigger**
-   - Objects farther away (negative Z) look **smaller**
+1. **perspective / transformPerspective**
+   - Determines the viewer's distance.
+   - Objects closer to the viewer (positive Z) appear larger.
+   - Objects farther (negative Z) appear smaller.
 
-2. **\`transformStyle: "preserve-3d"\`**
-   - Tells the browser: "My children are in 3D space"
-   - Without this, the children flatten into 2D
+2. **transformStyle: "preserve-3d"**
+   - Keeps child elements in 3D space.
+   - Without it, everything flattens into 2D.
 
-3. **\`autoAlpha: 1\`**
-   - GSAP shorthand for opacity+visibility
+3. **autoAlpha: 1**
+   - GSAP shorthand for opacity + visibility.
 
 ---
 
-## Part 2: The Helper Functions
+## Part 2: Helper Functions
 
 ### randomNumber(min, max)
 
@@ -185,6 +368,9 @@ const randomNumber = (min: number, max: number): number => {
 };
 \`\`\`
 
+- Returns a random integer in range [min, max].
+- Used for random Z positions and rotations.
+
 ### rangeToPercent(number, min, max)
 
 \`\`\`typescript
@@ -193,9 +379,12 @@ const rangeToPercent = (number: number, min: number, max: number): number => {
 };
 \`\`\`
 
+- Maps a number in a range to a 0–1 scale.
+- Used to map Z depth to opacity.
+
 ---
 
-## Part 3: The Animation Sequence (Step-by-Step)
+## Part 3: Animation Sequence
 
 ### Phase 1: INTRO - Words Fly In
 
@@ -227,9 +416,13 @@ tl.from(
 );
 \`\`\`
 
+- Each word starts at random depth and rotation, invisible.
+- Quote container rotates around pivot (50%, 75%, 200px).
+- 0 at the end = start at beginning of timeline.
+
 ---
 
-### Phase 2: PULSE 1 - Depth Wave
+### Phase 2: PULSE 1 - Small Depth Wave
 
 \`\`\`typescript
 for (let i = 0; i < numWords; i++) {
@@ -239,16 +432,17 @@ for (let i = 0; i < numWords; i++) {
     {
       duration: 0.5,
       z,
-      opacity: rangeToPercent(z, -50, 50)
+      opacity: rangeToPercent(z, -50, 50),
     },
     "pulse"
   );
 }
-\`\`\`
-
-\`\`\`typescript
 tl.to(quote, { duration: 0.5, rotationY: 20 }, "pulse");
 \`\`\`
+
+- Moves words slightly in Z, maps opacity to depth.
+- Rotates container slightly on Y-axis.
+- "pulse" = timeline label for sync.
 
 ---
 
@@ -262,16 +456,17 @@ for (let i = 0; i < numWords; i++) {
     {
       duration: 0.5,
       z,
-      opacity: rangeToPercent(z, -100, 100)
+      opacity: rangeToPercent(z, -100, 100),
     },
     "pulse2"
   );
 }
-\`\`\`
-
-\`\`\`typescript
 tl.to(quote, { duration: 0.5, rotationX: -35, rotationY: 0 }, "pulse2");
 \`\`\`
+
+- Larger Z range for dramatic depth.
+- Rotates container on X and Y.
+- "pulse2" = second label for synchronization.
 
 ---
 
@@ -279,8 +474,10 @@ tl.to(quote, { duration: 0.5, rotationX: -35, rotationY: 0 }, "pulse2");
 
 \`\`\`typescript
 tl.to(mySplitText.words, { duration: 0.5, z: 0, opacity: 1 }, "reset");
-tl.to(quote, { duration: 0.5, rotationY: 0, rotationX: 0 }, "reset");
+tl.to(quote, { duration: 0.5, rotationX: 0, rotationY: 0 }, "reset");
 \`\`\`
+
+- Resets all words and container to neutral positions.
 
 ---
 
@@ -288,52 +485,53 @@ tl.to(quote, { duration: 0.5, rotationY: 0, rotationX: 0 }, "reset");
 
 \`\`\`typescript
 tl.add("explode", "+=2");
-\`\`\`
-
-\`\`\`typescript
 for (let i = 0; i < numWords; i++) {
   tl.to(
     mySplitText.words[i],
     {
-      duration: 0.6,
-      z: randomNumber(100, 500),
-      opacity: 0,
-      rotation: randomNumber(360, 720),
+      duration: 0.2,
+      z: randomNumber(360, 720),
       rotationX: randomNumber(-360, 360),
       rotationY: randomNumber(-360, 360),
     },
-    \`explode+=\${Math.random() * 0.2}\`
+    "explode+=" + Math.random() * 2
   );
 }
 \`\`\`
 
----
-
-## Part 4: Timeline Labels Explained
-
-Labels allow synchronized start times:
-
-- **"pulse"**
-- **"pulse2"**
-- **"reset"**
-- **"explode"**
+- Words fly toward viewer with random rotation.
+- "explode" label + staggered offsets.
 
 ---
 
-## Part 5-10 (Summary)
+## Part 4: Timeline Labels
 
-- Negative Z = far = small + dim  
-- Positive Z = near = big + bright  
-- Opacity maps based on depth  
-- RotationX/Y/Z create varied 3D motion  
-- Timeline structure + randomness = interesting animation  
-- Performance tips: will-change, GPU transforms  
-- Common mistakes: forgetting perspective/preserve-3d  
-- Learning path provided  
-- Full flow: Intro → Pulse1 → Pulse2 → Reset → Explode  
+- "pulse" → Pulse 1 wave
+- "pulse2" → Pulse 2 wave
+- "reset" → Back to normal
+- "explode" → Chaotic forward movement
 
 ---
-;
+
+## Part 5: Key Concepts
+
+- Negative Z → far = smaller + dimmer  
+- Positive Z → near = bigger + brighter  
+- Opacity mapped to depth  
+- RotationX/Y create 3D motion  
+- Timeline labels allow perfect synchronization  
+- Randomness adds organic feel
+
+---
+
+## Part 6: Performance Tips
+
+- Use will-change: transform on word elements.
+- Limit simultaneous 3D animations.
+- force3D: true in GSAP for GPU acceleration.
+- Pause off-screen animations to save resources.
+
+---
 `;
 
 export const splitByWordsDocs: string = `

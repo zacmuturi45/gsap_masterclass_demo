@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { buttonArray, commandObj, commands, gsapEases } from "../../../../../public/typeExports";
+import { Buttons } from "../../Types/gsap";
 
 gsap.registerPlugin(SplitText);
 
@@ -25,6 +26,11 @@ export default function SplitByLines() {
       const maskedSlide = split(".text");
       const lineStaggerFade = split(".lineStaggerText");
       const lineWipeSplit = split(".lineWipeText");
+      const lineWordsOpacitySplit = new SplitText(".linesWordsOpacityText", {
+        type: "lines,chars",
+        linesClass: "line",
+        charsClass: "char",
+      });
 
       maskedSlide.lines.forEach((line) => {
         const htmlLine = line as HTMLElement;
@@ -96,6 +102,34 @@ export default function SplitByLines() {
           "-=0.4"
         );
 
+      // 5. Lines & Chars Opacity Reveal
+
+      const lw = gsap.timeline();
+      //Animate lines sliding in
+      lw.from(lineWordsOpacitySplit.lines, {
+        x: "-25%",
+        duration: 1.4,
+        stagger: 0.15,
+        ease: gsapEases.power3InOut,
+        scrollTrigger: {
+          trigger: ".box2",
+        },
+      });
+
+      // Animate gradient mask (reveals left to right)
+      lw.from(
+        lineWordsOpacitySplit.chars,
+        {
+          opacity: 0.2,
+          duration: 0.075,
+          stagger: 0.015,
+          ease: "cubic-bezier(0.97,-0.67,0.07,0.45)",
+        },
+        "0.45" // Start after 0.2 seconds of the previous animation beginning
+      );
+
+      const lwanimation = lw;
+
       const buttonMap = new Map<
         string,
         {
@@ -109,6 +143,7 @@ export default function SplitByLines() {
         { id: "lineStaggerFadeIn", animation: lineStaggerFadeIn },
         { id: "lineWipeReveal", animation: lineWipeReveal },
         { id: "linesCharsReveal", animation: linesCharsRevealAnimation },
+        { id: "linesWordsOpacityReveal", animation: lwanimation },
       ];
 
       animationConfigs.forEach(({ id, animation }) => {
@@ -185,6 +220,18 @@ export default function SplitByLines() {
           A new way to animate your projects. <br />
           With less code bundle, less hassle. <br />
           Unlimited techniques.
+        </p>
+      </div>
+
+      <div className="boxed">
+        <div className="modular_controls">
+          <button id="linesWordsOpacityReveal">Replay</button>
+          <h4>🎯 Split by Lines & Chars</h4>
+        </div>
+        <p className="linesWordsOpacityText styled">
+          conjugaison de tous l&apos;expérience. <br />
+          marqueurs une marque de <br />
+          battre fabrique et générer
         </p>
       </div>
     </div>

@@ -13,15 +13,13 @@ import {
 } from "../../../public/typeExports";
 import SplitByLines from "../Components/animations/text_effects/splitByLines";
 import ThreeDQuote from "../Components/animations/text_effects/3dquote";
+import ScrambleText from "../Components/animations/text_effects/scrambleText";
 
 export default function page() {
   return (
     <div className="text_effects_container">
-      {/* Text Reveal - split by Chars*/}
-
       <AnimationBox
-        title="Text Reveal - 
-      Split by chars"
+        title="Text Reveal"
         uniqueIdentifier="text_reveal"
         tsx={textRevealTsx}
         scss={textRevealSCSS}
@@ -29,11 +27,10 @@ export default function page() {
       >
         <TextReveal />
       </AnimationBox>
-
-      {/* Text Reveal - split by Word*/}
+      {/* Text Reveal - split by Chars*/}
 
       <AnimationBox
-        title="Split By Word"
+        title="Split By words"
         uniqueIdentifier="split_by_word"
         tsx={splitByWordsTsx}
         scss={splitByWordsScss}
@@ -51,11 +48,15 @@ export default function page() {
       <AnimationBox
         title="3D Quote"
         uniqueIdentifier="three_d_quote"
-        tsx={threeDQuoteDocs}
+        tsx=""
         scss=""
-        docs=""
+        docs={threeDQuoteDocs}
       >
         <ThreeDQuote />
+      </AnimationBox>
+
+      <AnimationBox title="Scramble Text" uniqueIdentifier="scramble_text" tsx="" scss="" docs="">
+        <ScrambleText />
       </AnimationBox>
     </div>
   );

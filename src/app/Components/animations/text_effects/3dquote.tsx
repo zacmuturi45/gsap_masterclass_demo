@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { gsapEases } from "../../../../../public/typeExports";
+import { buttonArray, commandObj, commands, gsapEases } from "../../../../../public/typeExports";
 
 gsap.registerPlugin(SplitText);
 
@@ -22,14 +22,17 @@ export default function ThreeDQuote() {
       document.fonts.ready.then(() => {
         const mySplitText = new SplitText(quote, { type: "words" });
 
+        // Create a timeline with an initial delay of 0.5s, infinite repeat and a delay in-between animations of 1 second. Storing the timeline in a ref allows for later controls like tl.kill(), tl.restart(), tl.reverse()
         const tl = gsap.timeline({ delay: 0.5, repeat: -1, repeatDelay: 1 });
 
+        // Store the timeline in a ref
         timelineRef.current = tl;
 
         const numWords = mySplitText.words.length;
 
         gsap.set(quote, {
-          perspective: 600,
+          transformPerspective: 600,
+          perspective: 300,
           transformStyle: "preserve-3d",
           autoAlpha: 1,
         });
@@ -68,7 +71,22 @@ export default function ThreeDQuote() {
           0
         );
 
-        // === PULSE 1: Random Z depth with opacity mapping ===
+        // === PULSE 1: Randomly change z of each word, map opacity to z depth and rotate quote on y axis ===
+        for (let i = 0; i < numWords; i++) {
+          const z = randomNumber(-50, 50);
+          tl.to(
+            mySplitText.words[i],
+            {
+              duration: 0.5,
+              z: z,
+              opacity: rangeToPercent(z, -50, 50),
+            },
+            "pulse"
+          );
+        }
+        tl.to(quote, { duration: 0.5, rotationY: 20 }, "pulse");
+
+        // randomly change z of each word, map opacity to z depth and rotate quote on xy axis
         for (let i = 0; i < numWords; i++) {
           const z = randomNumber(-100, 100);
           tl.to(
@@ -84,22 +102,49 @@ export default function ThreeDQuote() {
         tl.to(quote, { duration: 0.5, rotationX: -35, rotationY: 0 }, "pulse2");
 
         // === RESET: Back to normal ===
+        tl.to(mySplitText.words, { duration: 0.5, z: 0, opacity: 1 }, "reset");
+        tl.to(quote, { rotationX: 0, rotationY: 0 }, "reset");
         tl.add("explode", "+=2");
 
         for (let i = 0; i < numWords; i++) {
           tl.to(
             mySplitText.words[i],
             {
-              duration: 0.6,
+              duration: 0.2,
               z: randomNumber(360, 720),
               rotationX: randomNumber(-360, 360),
               rotationY: randomNumber(-360, 360),
             },
-            `explode+=${Math.random() * 0.2}`
+            "explode+=" + Math.random() * 2
           );
         }
 
+        const buttonMap = new Map<
+          string,
+          {
+            animation: gsap.core.Tween | gsap.core.Timeline;
+            command: string;
+          }
+        >();
+
+        buttonArray.forEach((item: Buttons) => {
+          const buttonId = `three_d_quote_${item.toLowerCase()}`;
+          buttonMap.set(buttonId, { animation: tl, command: commandObj[item] });
+        });
+
+        const handleButtonClick = (e: MouseEvent): void => {
+          const target = e.target as HTMLElement;
+          const entry = buttonMap.get(target.id);
+
+          if (entry) {
+            commands(entry.command, entry.animation);
+          }
+        };
+
+        document.addEventListener("click", (e) => handleButtonClick(e));
+
         return () => {
+          document.removeEventListener("click", handleButtonClick);
           mySplitText.revert();
         };
       });

@@ -258,3 +258,612 @@ tl.to("#scramble-text-1", {
   .add(cursorTl);
 
 window.onclick = () => tl.play(0); // click to replay
+
+
+
+
+
+
+
+
+
+
+
+
+
+GSAP Text Split Guide - SPLIT BY WORDS
+SPLIT TEXT EXAMPLE................................
+
+**First register the SplitText Plugin
+    // import it
+    import { SplitText } from "gsap/SplitText";
+    // Register it
+    gsap.registerPlugin(SplitText)
+
+Import the useGSAP hook and let's start animating inside: Remember, the useGSAP hook, 
+provides cleanup duties automatically, works better with typescript and handles context
+better.
+
+    useGSAP(() => {
+        // Animation logic goes here
+    }, { scope: containerRef })
+
+**Splitting the text by WORDS
+    const split = new SplitText(".text", {
+        type: 'words'
+    });
+
+SPLIT BY WORDS is ideal for longer sentences and paragraphs where you want each word 
+to animate independently rather than individual characters.
+
+    syntax: const split = new SplitText(target, options)
+
+Example: 
+SPLIT BY 'words'...............................
+
+--split by 'words'
+**Suitable for sentences, paragraphs, and multi-word headlines
+
+    <p class="text">Creative works by Isaac</p>
+    
+    After SplitText with type: "words":
+    
+    <p class="text">
+        <div class="word">Creative</div>
+        <div class="word">works</div>
+        <div class="word">by</div>
+        <div class="word">Isaac</div>
+    </p>
+
+Now each word is wrapped in a DOM element (div by default), ready to animate independently.
+
+IMPORTANT: Words MUST have display: inline-block in CSS for transforms to work!
+
+    .word {
+        display: inline-block;
+        margin-right: 0.3em; // Space between words
+    }
+
+    useGSAP(() => {
+        const split = new SplitText(".text", {
+            type: "words",
+            wordsClass: "word" // Custom class name (optional)
+        });
+        
+        gsap.from(split.words, {
+            y: 100,
+            rotateX: -90, // 3D flip effect
+            duration: 1.4,
+            stagger: 0.05, // Delay between each word
+            ease: "power2.out",
+        });
+    })
+
+...........................................................................................
+
+KEY DIFFERENCES: Words vs Chars
+
+1️⃣ PERFORMANCE
+- Words = Fewer elements = Better performance for long text
+- Chars = More elements = Use for short text only
+
+2️⃣ READABILITY
+- Words = Text remains readable during animation
+- Chars = Can be harder to read mid-animation
+
+3️⃣ STAGGER TIMING
+- Words = Use 0.05-0.15 stagger (slower)
+- Chars = Use 0.02-0.05 stagger (faster)
+
+4️⃣ USE CASES
+Words:
+✓ Paragraphs and body text
+✓ Long headlines
+✓ Quotes and testimonials
+✓ Navigation menus
+✓ Call-to-action phrases
+
+Chars:
+✓ Short titles (1-3 words)
+✓ Logo text
+✓ Single words for emphasis
+✓ Numbers or codes
+
+...........................................................................................
+
+BEST EASINGS FOR WORD ANIMATIONS
+
+1️⃣ Professional Fade-In
+Easing: power2.out or power3.out
+Use Case: Corporate sites, editorial content, portfolios
+Effect: Clean, sophisticated word-by-word reveal
+Example:
+    gsap.from(split.words, {
+        opacity: 0,
+        y: 50,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: "power2.out"
+    })
+
+2️⃣ Dynamic Slide-In
+Easing: power4.out
+Use Case: Hero sections, impactful statements
+Effect: Strong, confident entrance with smooth deceleration
+Example:
+    gsap.from(split.words, {
+        x: -100,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.1,
+        ease: "power4.out"
+    })
+
+3️⃣ Playful Bounce
+Easing: back.out(1.7) or elastic.out(1, 0.5)
+Use Case: Creative agencies, fun brands, children's content
+Effect: Words pop in with personality
+Example:
+    gsap.from(split.words, {
+        scale: 0,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "back.out(2)"
+    })
+
+4️⃣ 3D Flip Reveal (Awwwards Style)
+Easing: power3.out or power4.out
+Use Case: Modern websites, tech companies, design studios
+Effect: Words flip from flat to readable, cinematic feel
+Example:
+    gsap.set(".text", { perspective: 500 })
+    gsap.from(split.words, {
+        rotationX: -90,
+        opacity: 0,
+        transformOrigin: "bottom center",
+        duration: 1.2,
+        stagger: 0.08,
+        ease: "power3.out"
+    })
+
+5️⃣ Staggered Fade + Slight Movement
+Easing: power2.inOut
+Use Case: Subtitles, captions, supporting text
+Effect: Gentle, non-intrusive reveal
+Example:
+    gsap.from(split.words, {
+        opacity: 0,
+        y: 20,
+        duration: 0.6,
+        stagger: 0.05,
+        ease: "power2.inOut"
+    })
+
+...........................................................................................
+
+COMMON PATTERNS & RECIPES
+
+🎯 Pattern 1: Sequential Paragraph Reveal
+Perfect for storytelling, blog posts, articles
+
+    const split = new SplitText(".paragraph", { type: "words" })
+    
+    gsap.from(split.words, {
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        stagger: 0.03, // Faster for many words
+        ease: "power2.out"
+    })
+
+🎯 Pattern 2: Center-Out Word Reveal
+Creates focus on the middle word first
+
+    const split = new SplitText(".headline", { type: "words" })
+    
+    gsap.from(split.words, {
+        opacity: 0,
+        scale: 0,
+        duration: 0.8,
+        stagger: {
+            from: "center",
+            each: 0.1
+        },
+        ease: "back.out(1.7)"
+    })
+
+🎯 Pattern 3: Menu Items (Hover-Ready)
+Great for navigation menus
+
+    const split = new SplitText(".menu-item", { type: "words" })
+    
+    gsap.from(split.words, {
+        x: -50,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: "power3.out"
+    })
+
+🎯 Pattern 4: Quote Reveal with Delay
+Dramatic entrance for testimonials
+
+    const split = new SplitText(".quote", { type: "words" })
+    
+    gsap.from(split.words, {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.1,
+        ease: "power3.out",
+        delay: 0.5 // Wait before starting
+    })
+
+...........................................................................................
+
+ADVANCED: COMBINING WORDS + CHARS
+
+For maximum control, split by BOTH words and chars:
+
+    const split = new SplitText(".text", {
+        type: "words,chars",
+        wordsClass: "word",
+        charsClass: "char"
+    })
+    
+    // Animate words first
+    const tl = gsap.timeline()
+    tl.from(split.words, {
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1
+    })
+    // Then animate chars within each word
+    .from(split.chars, {
+        scale: 0,
+        duration: 0.3,
+        stagger: 0.01,
+        ease: "back.out(2)"
+    }, "-=0.4") // Overlap animations
+
+...........................................................................................
+
+⚠️ COMMON MISTAKES TO AVOID
+
+❌ Forgetting display: inline-block
+    // This breaks transforms!
+    .word { display: inline; } 
+    
+    ✅ Always use:
+    .word { display: inline-block; }
+
+❌ Using window.onclick
+    // This breaks other click handlers!
+    window.onclick = () => animation.restart()
+    
+    ✅ Use event delegation:
+    document.addEventListener("click", handler)
+
+❌ Not cleaning up SplitText
+    // Memory leak!
+    const split = new SplitText(".text", { type: "words" })
+    
+    ✅ Always revert:
+    return () => {
+        split.revert()
+    }
+
+❌ Stagger too fast for many words
+    // Hard to read!
+    stagger: 0.01 // Too fast for 20+ words
+    
+    ✅ Adjust based on word count:
+    stagger: 0.05 // Good for 10-20 words
+    stagger: 0.03 // Good for 20-50 words
+
+...........................................................................................
+
+PERFORMANCE TIPS
+
+1️⃣ Use will-change for better performance
+    gsap.set(split.words, { willChange: "transform" })
+
+2️⃣ Limit word animations to visible text
+    Only animate text in viewport using ScrollTrigger
+
+3️⃣ Prefer words over chars for long content
+    100 words = 100 elements ✓
+    100 words = 500+ characters ✗
+
+4️⃣ Use force3D for hardware acceleration
+    gsap.from(split.words, {
+        y: 50,
+        force3D: true // GPU acceleration
+    })
+
+...........................................................................................
+
+WHEN TO USE SPLIT BY WORDS
+
+✅ Perfect for:
+- Paragraphs (3+ sentences)
+- Long headlines (5+ words)
+- Lists and bullet points
+- Navigation menus
+- Multi-line quotes
+- Body copy
+- Captions
+
+❌ Not ideal for:
+- Single words (use chars)
+- Very short titles (use chars)
+- Logo text (use chars)
+- When you need letter-by-letter control
+
+...........................................................................................
+
+Remember: Words give you a balance between performance and visual impact. 
+They're the go-to choice for most text animations on modern websites!
+
+
+
+
+# Deep Dive: 3D Quote Animation Explained
+
+## Part 1: The Foundation - 3D in CSS
+
+### What is 3D Transform?
+
+Normally, HTML elements are **flat** (2D). But CSS can simulate 3D space:
+
+```scss
+// 2D: Only X (left/right) and Y (up/down)
+transform: translateX(100px);  // Move right
+transform: translateY(50px);   // Move down
+
+// 3D: Adds Z axis (forward/backward - toward/away from you)
+transform: translateZ(200px);  // Move toward you
+transform: translateZ(-200px); // Move away from you
+```
+
+**Think of it like:**
+- **X axis** = Left ↔ Right
+- **Y axis** = Up ↔ Down  
+- **Z axis** = Toward you ↔ Away from you (depth)
+
+---
+
+### Setting Up 3D Space
+
+For 3D to work, you need these CSS properties:
+
+```typescript
+gsap.set(quote, {
+  perspective: 600,              // How "far" the viewer is from the screen
+  transformStyle: "preserve-3d", // Enable 3D for children
+  autoAlpha: 1                   // Make visible (opacity + visibility)
+});
+```
+**perspective - Controls how strong the 3D depth effect looks for elements that use 3D transforms like: translateZ(), rotateY(), rotateX(). A lower perspective will make the element look more distorted while a higher one will show subtle 3D effects.
+
+**autoAlpha
+✅ What does autoAlpha do?
+
+autoAlpha is a GSAP-only property that combines:
+
+opacity
+
+visibility
+
+into one convenient property.
+
+How it works
+
+autoAlpha behaves like opacity but with a smart twist:
+
+autoAlpha value	Effect
+autoAlpha: 0	Sets opacity: 0 and visibility: hidden
+autoAlpha: 1	Sets opacity: 1 and visibility: visible
+🤔 Why this is important
+Without autoAlpha
+
+If you animate opacity to 0, the element is still focusable and clickable, and takes up space because it is still visible in terms of DOM events.
+
+With autoAlpha
+
+When opacity hits 0, GSAP also toggles visibility so the element becomes non-interactive, not focusable, and typically excluded from layout events.
+
+🌟 Benefits
+1. Prevents “ghost clicks”
+
+No accidental clicks on invisible elements.
+
+2. Cleaner animations for fade-ins
+
+Because it automatically sets visibility to visible when opacity fades back up.
+
+3. Better performance
+
+Browser can optimize hidden elements better.
+
+4. Perfect for intro/outro animations
+
+You avoid flashes of content on page load.
+
+**What each does:**
+
+1. **`perspective: 600`**
+   - Imagine you're 600px away from the screen
+   - Objects closer to you (positive Z) look **bigger**
+   - Objects farther away (negative Z) look **smaller**
+
+2. **`transformStyle: "preserve-3d"`**
+   - Tells the browser: "My children are in 3D space"
+   - Without this, the children flatten into 2D
+
+3. **`autoAlpha: 1`**
+   - GSAP shorthand for opacity+visibility
+
+---
+
+## Part 2: The Helper Functions
+
+### randomNumber(min, max)
+
+```typescript
+const randomNumber = (min: number, max: number): number => {
+  return Math.floor(Math.random() * (1 + max - min) + min);
+};
+```
+
+### rangeToPercent(number, min, max)
+
+```typescript
+const rangeToPercent = (number: number, min: number, max: number): number => {
+  return (number - min) / (max - min);
+};
+```
+
+---
+
+## Part 3: The Animation Sequence (Step-by-Step)
+
+### Phase 1: INTRO - Words Fly In
+
+```typescript
+for (let i = 0; i < numWords; i++) {
+  tl.from(
+    mySplitText.words[i],
+    {
+      duration: 1.5,
+      z: randomNumber(-500, 300),
+      opacity: 0,
+      rotationY: randomNumber(-40, 40),
+    },
+    Math.random() * 1.5
+  );
+}
+```
+
+```typescript
+tl.from(
+  quote,
+  {
+    duration: tl.duration(),
+    rotationY: 180,
+    transformOrigin: "50% 75% 200px",
+    ease: "power2.out",
+  },
+  0
+);
+```
+
+---
+
+### Phase 2: PULSE 1 - Depth Wave
+
+```typescript
+for (let i = 0; i < numWords; i++) {
+  const z = randomNumber(-50, 50);
+  tl.to(
+    mySplitText.words[i],
+    {
+      duration: 0.5,
+      z,
+      opacity: rangeToPercent(z, -50, 50)
+    },
+    "pulse"
+  );
+}
+```
+
+```typescript
+tl.to(quote, { duration: 0.5, rotationY: 20 }, "pulse");
+```
+
+---
+
+### Phase 3: PULSE 2 - Bigger Depth Wave
+
+```typescript
+for (let i = 0; i < numWords; i++) {
+  const z = randomNumber(-100, 100);
+  tl.to(
+    mySplitText.words[i],
+    {
+      duration: 0.5,
+      z,
+      opacity: rangeToPercent(z, -100, 100)
+    },
+    "pulse2"
+  );
+}
+```
+
+```typescript
+tl.to(quote, { duration: 0.5, rotationX: -35, rotationY: 0 }, "pulse2");
+```
+
+---
+
+### Phase 4: RESET
+
+```typescript
+tl.to(mySplitText.words, { duration: 0.5, z: 0, opacity: 1 }, "reset");
+tl.to(quote, { duration: 0.5, rotationY: 0, rotationX: 0 }, "reset");
+```
+
+---
+
+### Phase 5: EXPLODE
+
+```typescript
+tl.add("explode", "+=2");
+```
+
+```typescript
+for (let i = 0; i < numWords; i++) {
+  tl.to(
+    mySplitText.words[i],
+    {
+      duration: 0.6,
+      z: randomNumber(100, 500),
+      opacity: 0,
+      rotation: randomNumber(360, 720),
+      rotationX: randomNumber(-360, 360),
+      rotationY: randomNumber(-360, 360),
+    },
+    `explode+=${Math.random() * 0.2}`
+  );
+}
+```
+
+---
+
+## Part 4: Timeline Labels Explained
+
+Labels allow synchronized start times:
+
+- **"pulse"**
+- **"pulse2"**
+- **"reset"**
+- **"explode"**
+
+---
+
+## Part 5-10 (Summary)
+
+- Negative Z = far = small + dim  
+- Positive Z = near = big + bright  
+- Opacity maps based on depth  
+- RotationX/Y/Z create varied 3D motion  
+- Timeline structure + randomness = interesting animation  
+- Performance tips: will-change, GPU transforms  
+- Common mistakes: forgetting perspective/preserve-3d  
+- Learning path provided  
+- Full flow: Intro → Pulse1 → Pulse2 → Reset → Explode  
+
+---
+;

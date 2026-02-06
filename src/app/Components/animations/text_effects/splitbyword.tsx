@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { buttonArray, commandObj, commands, gsapEases } from "../../../../../public/typeExports";
+import { Buttons } from "../../Types/gsap";
 
 gsap.registerPlugin(SplitText);
 
